@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chainwdp"
+version = "0.1.0"
+description = "Privacy-budgeted federated learning with cumulative-risk replay auditing"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0,<3",
+    "torch>=2.7,<2.8",
+    "opacus==1.5.4",
+    "scipy>=1.14,<2",
+    "scikit-learn>=1.6,<2",
+]
+
+[project.optional-dependencies]
+chain = ["web3>=6.20,<7", "eth-tester[py-evm]>=0.13.0b1,<0.15", "py-solc-x>=2.0,<3"]
+test = ["pytest>=8.3,<9"]
+
+[project.urls]
+Repository = "https://github.com/bai808jl/ChainWDP"
+
+[project.scripts]
+chainwdp = "chainwdp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"chainwdp.chain" = ["contracts/*.sol"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--import-mode=importlib -p no:pytest_ethereum"
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]

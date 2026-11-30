@@ -1,0 +1,22 @@
+{
+  "dataset": "pathmnist",
+  "rounds": 200,
+  "local_steps": 5,
+  "batch_size": 128,
+  "institutions": 10,
+  "partition_seed": 600,
+  "partition_alpha": 0.5,
+  "learning_rate": 0.0125,
+  "learning_rate_floor": 0.1,
+  "clip": 8.0,
+  "wasserstein": 0.1,
+  "kappa": 0.5,
+  "epsilon": 10.0,
+  "delta": 1e-05,
+  "audit_budget": 1.5,
+  "coverage_floor": 0.5,
+  "min_noise_ratio": 0.5,
+  "seed": 760,
+  "monitor_every": 10,
+  "checkpoint_every": 10
+}
